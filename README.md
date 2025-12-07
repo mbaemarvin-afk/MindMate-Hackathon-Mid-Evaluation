@@ -1,0 +1,1 @@
+# MindMate-Hackathon-Mid-Evaluation
