@@ -1,0 +1,10 @@
+[UI/run command]
+      |
+      v
+log_mood walker (entrypoint)
+      |
+      v (spawn)
+analyze_emotion_local (agent)  ---> creates Emotion, Trigger, Suggestion nodes
+      |
+      v
+detect_pattern walker (analytical)  --> pattern alerts

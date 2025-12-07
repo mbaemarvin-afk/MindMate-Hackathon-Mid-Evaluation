@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <title>MindMate – Demo</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width:700px; margin:40px auto; }
+    textarea { width:100%; }
+    pre { background:#f4f4f4; padding:10px; }
+    button { padding:8px 12px; margin-top:8px; }
+  </style>
+</head>
+<body>
+  <h1>MindMate – AI Mood Companion (Demo)</h1>
+
+  <label for="mood">How are you feeling? (type a sentence)</label><br/>
+  <textarea id="mood" rows="4" placeholder="Example: I couldn't sleep and I feel anxious..."></textarea><br/>
+  <button onclick="sendMood()">Submit Mood</button>
+  <button onclick="useMock()">Use Mock Response (no backend)</button>
+
+  <h3>Result</h3>
+  <pre id="output">No response yet.</pre>
+
+  <script>
+    // === CONFIG ===
+    // If you later run the Jac backend, update the URL below to your backend endpoint:
+    // e.g. const BACKEND_URL = "http://localhost:8080/spawn/log_mood"
+    const BACKEND_URL = "http://localhost:xxxx/spawn/log_mood"; // placeholder
+
+    // Simple mock function so you can demo without backend
+    function useMock() {
+      const text = document.getElementById("mood").value || "I feel stressed from work";
+      const mock = {
+        entry_id: "mock-123",
+        analysis: {
+          mood_label: "anxious",
+          severity: "medium",
+          suggestion: "I hear you — try deep breathing for 2 minutes. Step 1: Sit comfortably. Step 2: Breathe slowly. Follow-up: Would you like a check-in tomorrow?"
+        }
+      };
+      document.getElementById("output").innerText = JSON.stringify(mock, null, 2);
+    }
+
+    async function sendMood() {
+      const text = document.getElementById("mood").value;
+      if (!text) { alert("Please type a mood sentence first."); return; }
+
+      // If you don't have backend ready, use the mock by clicking Use Mock Response
+      try {
+        const payload = { user_id: "u1", mood_text: text };
+        const res = await fetch(BACKEND_URL, {
+          method: "POST",
+          headers: {"Content-Type": "application/json"},
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        document.getElementById("output").innerText = JSON.stringify(data, null, 2);
+      } catch (e) {
+        document.getElementById("output").innerText = "Error contacting backend. Click 'Use Mock Response' to demo without backend.\n\n" + e;
+      }
+    }
+  </script>
+</body>
+</html>
